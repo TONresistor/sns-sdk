@@ -13,6 +13,7 @@ export enum ErrorType {
   InvalidInjectiveAddress = "InvalidInjectiveAddress",
   InvalidARecord = "InvalidARecord",
   InvalidAAAARecord = "InvalidAAAARecord",
+  InvalidAdnlRecord = "InvalidAdnlRecord",
   InvalidRecordInput = "InvalidRecordInput",
   InvalidSignature = "InvalidSignature",
   AccountDoesNotExist = "AccountDoesNotExist",
@@ -135,6 +136,12 @@ export class InvalidARecordError extends SNSError {
 export class InvalidAAAARecordError extends SNSError {
   constructor(message?: string) {
     super(ErrorType.InvalidAAAARecord, message);
+  }
+}
+
+export class InvalidAdnlRecordError extends SNSError {
+  constructor(message?: string) {
+    super(ErrorType.InvalidAdnlRecord, message);
   }
 }
 

@@ -43,6 +43,11 @@ export const deserializeRecordContent = ({
     return bech32.encode("inj", bech32.toWords(content as Uint8Array));
   } else if (record === Record.A || record === Record.AAAA) {
     return ipFromByteArray(Array.from(content)).toString();
+  } else if (record === Record.ADNL) {
+    if (content.length !== 32) {
+      throw new InvalidRecordDataError("The ADNL record must be 32 bytes long");
+    }
+    return uint8ArrayToHex(content);
   } else {
     throw new InvalidRecordDataError("The record content is malformed");
   }

@@ -28,6 +28,7 @@ pub enum SnsError {
     Punycode,
     InvalidEvmAddress,
     InvalidInjectiveAddress,
+    InvalidAdnlAddress,
     InvalidIpv4,
     InvalidIpv6,
     SolRecordNotSupported,

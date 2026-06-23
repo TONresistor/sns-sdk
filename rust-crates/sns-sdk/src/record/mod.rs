@@ -38,6 +38,7 @@ pub enum Record {
     TXT,
     BASE,
     Bio,
+    Adnl,
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -75,6 +76,7 @@ impl Record {
             Record::TXT => "TXT",
             Record::BASE => "BASE",
             Record::Bio => "bio",
+            Record::Adnl => "ADNL",
         }
     }
 
@@ -106,6 +108,7 @@ impl Record {
             "TXT" => Ok(Record::TXT),
             "BASE" => Ok(Record::BASE),
             "bio" => Ok(Record::Bio),
+            "ADNL" => Ok(Record::Adnl),
             _ => Err(SnsError::UnrecognizedRecord),
         }
     }

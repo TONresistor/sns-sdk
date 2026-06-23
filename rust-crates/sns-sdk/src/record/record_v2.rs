@@ -189,6 +189,10 @@ pub fn deserialize_record_v2_content(content: &[u8], record: Record) -> Result<S
             let ip = Ipv4Addr::from(bytes);
             Ok(ip.to_string())
         }
+        Record::Adnl => {
+            let bytes: [u8; 32] = content.try_into()?;
+            Ok(hex::encode(bytes))
+        }
     }
 }
 
@@ -258,6 +262,14 @@ pub fn serialize_record_v2_content(content: &str, record: Record) -> Result<Vec<
                 .map_err(|_| SnsError::InvalidIpv4)?;
             Ok(ip.octets().to_vec())
         }
+        Record::Adnl => {
+            let hex_str = content.strip_prefix("0x").unwrap_or(content);
+            let decoded = hex::decode(hex_str)?;
+            if decoded.len() != 32 {
+                return Err(SnsError::InvalidAdnlAddress);
+            }
+            Ok(decoded)
+        }
     }
 }
 
@@ -312,5 +324,23 @@ mod test {
         let ser = serialize_record_v2_content(content, Record::A).unwrap();
         let des = deserialize_record_v2_content(&ser, Record::A).unwrap();
         assert_eq!(content, des);
+    }
+
+    #[test]
+    fn test_adnl_record_v2() {
+        let hex = "0011223344556677889900112233445566778899001122334455667788990011";
+        let ser = serialize_record_v2_content(hex, Record::Adnl).unwrap();
+        assert_eq!(ser.len(), 32);
+        let des = deserialize_record_v2_content(&ser, Record::Adnl).unwrap();
+        assert_eq!(des, hex);
+
+        // 0x prefix is accepted on input
+        let ser_prefixed =
+            serialize_record_v2_content(&format!("0x{hex}"), Record::Adnl).unwrap();
+        assert_eq!(ser, ser_prefixed);
+
+        // wrong length is rejected
+        assert!(serialize_record_v2_content("dead", Record::Adnl).is_err());
+        assert!(deserialize_record_v2_content(&[0u8; 16], Record::Adnl).is_err());
     }
 }

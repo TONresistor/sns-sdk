@@ -30,6 +30,7 @@ export enum Record {
   BASE = "BASE",
   IPNS = "IPNS",
   Bio = "bio",
+  ADNL = "ADNL",
 }
 
 export const RECORD_V1_SIZE: Map<Record, number> = new Map([

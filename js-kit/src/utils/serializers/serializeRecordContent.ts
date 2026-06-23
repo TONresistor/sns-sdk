@@ -7,6 +7,7 @@ import { addressCodec, utf8Codec } from "../../codecs";
 import { EVM_RECORDS, UTF8_ENCODED_RECORDS } from "../../constants/records";
 import {
   InvalidAAAARecordError,
+  InvalidAdnlRecordError,
   InvalidARecordError,
   InvalidEvmAddressError,
   InvalidInjectiveAddressError,
@@ -80,6 +81,18 @@ export const serializeRecordContent = ({
       new InvalidAAAARecordError("The record content must be 16 bytes long")
     );
     return new Uint8Array(array);
+  } else if (record === Record.ADNL) {
+    const hex =
+      content.startsWith("0x") || content.startsWith("0X")
+        ? content.slice(2)
+        : content;
+    _check(
+      /^[0-9a-fA-F]{64}$/.test(hex),
+      new InvalidAdnlRecordError(
+        "The ADNL record must be a 32-byte (64 hex char) address"
+      )
+    );
+    return uint8ArrayFromHex(hex);
   } else {
     throw new InvalidRecordInputError("The record content is malformed");
   }

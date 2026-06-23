@@ -6,6 +6,7 @@ import { check } from "../utils/check";
 import { Record } from "../types/record";
 import {
   InvalidAAAARecordError,
+  InvalidAdnlRecordError,
   InvalidARecordError,
   InvalidEvmAddressError,
   InvalidInjectiveAddressError,
@@ -66,6 +67,18 @@ export const serializeRecordV2Content = (
       new InvalidAAAARecordError("The record content must be 16 bytes long"),
     );
     return Buffer.from(array);
+  } else if (record === Record.ADNL) {
+    const hex =
+      content.startsWith("0x") || content.startsWith("0X")
+        ? content.slice(2)
+        : content;
+    check(
+      /^[0-9a-fA-F]{64}$/.test(hex),
+      new InvalidAdnlRecordError(
+        "The ADNL record must be a 32-byte (64 hex char) address",
+      ),
+    );
+    return Buffer.from(hex, "hex");
   } else {
     throw new InvalidRecordInputError("The record content is malformed");
   }

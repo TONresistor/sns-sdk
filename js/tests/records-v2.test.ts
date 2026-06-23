@@ -62,6 +62,12 @@ test("Records V2 des/ser", () => {
       content: "k51qzi5uqu5dlvj2baxnqndepeb86cbk3ng7n3i46uzyxzyqj2xjonzllnv0v8",
       record: Record.IPNS,
     },
+    {
+      content:
+        "0011223344556677889900112233445566778899001122334455667788990011",
+      record: Record.ADNL,
+      length: 32,
+    },
   ];
 
   items.forEach((e) => {
